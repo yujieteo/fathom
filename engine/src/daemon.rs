@@ -1,11 +1,13 @@
 use crate::config::FileKind;
 use crate::engine::FathomEngine;
+use crate::watcher::{FsChange, SubtreeWatcher};
 use anyhow::Result;
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, ErrorKind, Write};
 use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 #[derive(Debug, Deserialize)]
 #[serde(tag = "op", rename_all = "snake_case")]
@@ -41,8 +43,13 @@ struct DaemonResponse<T: Serialize> {
     error: Option<String>,
 }
 
-/// Serve local Unix-domain socket RPC for Fathom.app (SwiftUI) and fast CLI queries.
-pub fn serve_unix_socket(engine: &mut FathomEngine, socket_path: &Path) -> Result<()> {
+/// Serve local Unix-domain socket RPC for Fathom.app (SwiftUI) and fast CLI queries,
+/// while incrementally processing macOS FSEvents changes on any watched folders.
+pub fn serve_unix_socket(
+    engine: &mut FathomEngine,
+    socket_path: &Path,
+    watch_paths: &[PathBuf],
+) -> Result<()> {
     if socket_path.exists() {
         let _ = std::fs::remove_file(socket_path);
     }
@@ -50,13 +57,54 @@ pub fn serve_unix_socket(engine: &mut FathomEngine, socket_path: &Path) -> Resul
         std::fs::create_dir_all(parent)?;
     }
     let listener = UnixListener::bind(socket_path)?;
-    eprintln!("fathom daemon listening on {}", socket_path.display());
+    listener.set_nonblocking(true)?;
+    let watcher = if watch_paths.is_empty() {
+        None
+    } else {
+        Some(SubtreeWatcher::start(watch_paths)?)
+    };
+    eprintln!(
+        "fathom daemon listening on {} (watching {} folder(s) via FSEvents)",
+        socket_path.display(),
+        watch_paths.len()
+    );
 
-    for stream in listener.incoming() {
-        let Ok(stream) = stream else { continue };
-        let _ = handle_client(engine, stream);
+    loop {
+        match listener.accept() {
+            Ok((stream, _)) => {
+                let _ = stream.set_nonblocking(false);
+                let _ = handle_client(engine, stream);
+            }
+            Err(e) if e.kind() == ErrorKind::WouldBlock => {
+                if let Some(ref w) = watcher {
+                    let changes = w.poll_debounced(Duration::from_millis(120));
+                    for ch in changes {
+                        match ch {
+                            FsChange::Upsert(p) => {
+                                if let Ok((idx, ren, _, segs)) = engine.index_file(&p) {
+                                    if idx {
+                                        eprintln!("[fsevents] indexed {} ({} segs)", p.display(), segs);
+                                    } else if ren {
+                                        eprintln!("[fsevents] renamed in-place {}", p.display());
+                                    }
+                                }
+                            }
+                            FsChange::Remove(p) => {
+                                if let Ok(true) = engine.remove_path(&p) {
+                                    eprintln!("[fsevents] removed {}", p.display());
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    std::thread::sleep(Duration::from_millis(40));
+                }
+            }
+            Err(_) => {
+                std::thread::sleep(Duration::from_millis(40));
+            }
+        }
     }
-    Ok(())
 }
 
 fn handle_client(engine: &mut FathomEngine, mut stream: UnixStream) -> Result<()> {

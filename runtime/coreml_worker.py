@@ -71,6 +71,7 @@ class CoreMLANEWorker:
         atexit.register(self.close)
         # Handshake.
         self._call({"op": "ping"})
+        self._media_model = None
         self.spec = {
             "model_id": "google/embeddinggemma-2",
             "revision": "main",
@@ -78,9 +79,22 @@ class CoreMLANEWorker:
             "quantization": "fp16-ane",
             "dim": 768,
             "mrl_dim": 256,
-            "supports_audio": False,
+            "supports_audio": True,
             "vector_version": 1,
         }
+
+    def _get_media_model(self):
+        if self._media_model is None:
+            import torch
+            from sentence_transformers import SentenceTransformer
+
+            device = "mps" if torch.backends.mps.is_available() else "cpu"
+            self._media_model = SentenceTransformer(
+                "google/embeddinggemma-2",
+                device=device,
+                model_kwargs={"torch_dtype": torch.bfloat16 if device == "mps" else torch.float32},
+            )
+        return self._media_model
 
     def close(self):
         if self.proc and self.proc.poll() is None:
@@ -118,9 +132,50 @@ class CoreMLANEWorker:
         return vecs[0]
 
     def embed_batch(self, inputs: list[dict]) -> list[list[float]]:
-        texts = [format_doc(i.get("title", ""), i["text"]) for i in inputs]
-        vecs, _ = self.embed_texts(texts, max_len=512)
-        return vecs
+        results: list[list[float] | None] = [None] * len(inputs)
+        text_idx: list[int] = []
+        text_payloads: list[str] = []
+
+        for i, item in enumerate(inputs):
+            t = item["type"]
+            if t == "text":
+                text_idx.append(i)
+                text_payloads.append(format_doc(item.get("title", ""), item["text"]))
+            elif t == "image":
+                from PIL import Image
+
+                img = Image.open(item["path"]).convert("RGB")
+                img.thumbnail((1024, 1024))
+                vec = self._get_media_model().encode(
+                    [img], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
+                )[0]
+                results[i] = vec.astype("float32").tolist()
+            elif t == "audio":
+                import soundfile as sf
+
+                audio, sr = sf.read(item["path"], dtype="float32")
+                if audio.ndim > 1:
+                    audio = audio.mean(axis=1)
+                if sr != 16000:
+                    import librosa
+
+                    audio = librosa.resample(audio, orig_sr=sr, target_sr=16000)
+                vec = self._get_media_model().encode(
+                    [{"audio": {"array": audio, "sampling_rate": 16000}}],
+                    normalize_embeddings=True,
+                    convert_to_numpy=True,
+                    show_progress_bar=False,
+                )[0]
+                results[i] = vec.astype("float32").tolist()
+            else:
+                raise ValueError(f"unsupported input type: {t}")
+
+        if text_payloads:
+            vecs, _ = self.embed_texts(text_payloads, max_len=512)
+            for idx, v in zip(text_idx, vecs):
+                results[idx] = v
+
+        return [r for r in results if r is not None]
 
 
 def main():

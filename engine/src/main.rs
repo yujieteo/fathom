@@ -183,8 +183,16 @@ fn spawn_embedder(cli: &Cli, swift_helper: Option<&Path>) -> Result<Box<dyn Embe
         BackendKind::CoremlAne => {
             if let Some(helper) = swift_helper {
                 Ok(Box::new(SubprocessEmbedder::spawn(
-                    &helper.to_string_lossy(),
-                    &["coreml-worker".to_string()],
+                    "uv",
+                    &[
+                        "run".into(),
+                        "--project".into(),
+                        rt_dir.to_string_lossy().into(),
+                        "python".into(),
+                        rt_dir.join("coreml_worker.py").to_string_lossy().into(),
+                        "--swift-bin".into(),
+                        helper.to_string_lossy().into(),
+                    ],
                 )?))
             } else {
                 // Fall back to MLX 8-bit if native Swift CoreML binary isn't built yet.
@@ -577,7 +585,7 @@ fn main() -> Result<()> {
                 let _ = engine.index_folder(p)?;
             }
             let sock = socket.unwrap_or_else(|| default_socket_path(&index_dir));
-            serve_unix_socket(&mut engine, &sock)?;
+            serve_unix_socket(&mut engine, &sock, &watch)?;
         }
         Commands::Status => {
             let (idx, vec) = engine.stats()?;
