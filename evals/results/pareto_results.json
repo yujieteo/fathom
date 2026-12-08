@@ -1,0 +1,136 @@
+{
+  "dataset": "mteb/scifact (100q / 800d)",
+  "runtimes": [
+    {
+      "name": "PyTorch bf16 Oracle (MPS)",
+      "model": "google/embeddinggemma-2",
+      "mean_cosine_vs_bf16": 1.0,
+      "delta_ndcg@10": 0.0,
+      "ndcg@10": 0.9325460455701362,
+      "mrr@10": 0.9133333333333333,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 1.0,
+      "query_p50_ms": 38.77420851495117,
+      "query_p95_ms": 51.59764374257065,
+      "index_docs_per_sec": 7.850513379847163,
+      "peak_rss_mb": 132.1875
+    },
+    {
+      "name": "Core ML Apple Neural Engine (fp16)",
+      "model": "FluidInference/embeddinggemma-2-coreml",
+      "mean_cosine_vs_bf16": 0.99972,
+      "delta_ndcg@10": 0.00031,
+      "ndcg@10": 0.9328525017714014,
+      "mrr@10": 0.9136666666666666,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.9475488537776205,
+      "query_p50_ms": 5.212708550971001,
+      "query_p95_ms": 5.8123662893194705,
+      "index_docs_per_sec": 26.289915382544326,
+      "peak_rss_mb": 970.765625
+    },
+    {
+      "name": "MLX bf16 (Apple GPU)",
+      "model": "mlx-community/embeddinggemma-2-bf16",
+      "mean_cosine_vs_bf16": 0.99972,
+      "delta_ndcg@10": 0.00031,
+      "ndcg@10": 0.9328525017714014,
+      "mrr@10": 0.9136666666666666,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.9461770679045715,
+      "query_p50_ms": 13.691916537936777,
+      "query_p95_ms": 18.863539019366723,
+      "index_docs_per_sec": 14.494853035393463,
+      "peak_rss_mb": 140.390625
+    },
+    {
+      "name": "MLX 8-bit (Apple GPU)",
+      "model": "mlx-community/embeddinggemma-2-8bit",
+      "mean_cosine_vs_bf16": 0.9996,
+      "delta_ndcg@10": 0.00031,
+      "ndcg@10": 0.9328525017714014,
+      "mrr@10": 0.9136666666666666,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.9316600870044173,
+      "query_p50_ms": 21.337729005608708,
+      "query_p95_ms": 36.20983296423219,
+      "index_docs_per_sec": 12.533436344064883,
+      "peak_rss_mb": 260.8125
+    },
+    {
+      "name": "MLX 4-bit (Apple GPU)",
+      "model": "mlx-community/embeddinggemma-2-4bit",
+      "mean_cosine_vs_bf16": 0.98049,
+      "delta_ndcg@10": -0.01621,
+      "ndcg@10": 0.9163406857825501,
+      "mrr@10": 0.8916666666666666,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.5988688333435447,
+      "query_p50_ms": 17.1026875032112,
+      "query_p95_ms": 29.072962852660567,
+      "index_docs_per_sec": 12.533614296756511,
+      "peak_rss_mb": 209.3125
+    },
+    {
+      "name": "llama.cpp Metal Q8_0 (DigUp runtime)",
+      "model": "ggml-org/embeddinggemma-2-GGUF",
+      "mean_cosine_vs_bf16": 0.99985,
+      "delta_ndcg@10": 0.0,
+      "ndcg@10": 0.9325460455701362,
+      "mrr@10": 0.9133333333333333,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.9591889548528654,
+      "query_p50_ms": 26.32645849371329,
+      "query_p95_ms": 65.22403961280358,
+      "index_docs_per_sec": 14.85344710659893,
+      "peak_rss_mb": 561.4375
+    }
+  ],
+  "mrl_quantization": [
+    {
+      "name": "MRL-768d fp16 (brute-force)",
+      "ram_mb_at_1m": 1464.8,
+      "delta_ndcg@10": 0.0,
+      "ndcg@10": 0.9325460455701362,
+      "mrr@10": 0.9133333333333333,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.9970824282428243
+    },
+    {
+      "name": "MRL-512d fp16 (brute-force)",
+      "ram_mb_at_1m": 976.6,
+      "delta_ndcg@10": 0.00238,
+      "ndcg@10": 0.9349274504987071,
+      "mrr@10": 0.9166666666666665,
+      "recall@10": 0.99,
+      "kendall_tau_top100": 0.7525241321151934
+    },
+    {
+      "name": "MRL-256d fp16 (brute-force)",
+      "ram_mb_at_1m": 488.3,
+      "delta_ndcg@10": -0.01656,
+      "ndcg@10": 0.9159845512122763,
+      "mrr@10": 0.89575,
+      "recall@10": 0.98,
+      "kendall_tau_top100": 0.5256388593470915
+    },
+    {
+      "name": "MRL-128d fp16 (brute-force)",
+      "ram_mb_at_1m": 244.1,
+      "delta_ndcg@10": -0.03608,
+      "ndcg@10": 0.8964697528226563,
+      "mrr@10": 0.8786904761904762,
+      "recall@10": 0.958,
+      "kendall_tau_top100": 0.18999295982477793
+    },
+    {
+      "name": "Fathom FWHT MRL-256 SQ4 -> 768d fp16 rescore",
+      "ram_mb_at_1m": 145.0,
+      "ndcg@10": 0.9325460455701362,
+      "mrr@10": 0.9133333333333333,
+      "recall@10": 0.99,
+      "delta_ndcg@10": 0.0,
+      "kendall_tau_top100": 0.8742993405443039
+    }
+  ]
+}

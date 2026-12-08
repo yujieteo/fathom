@@ -1,0 +1,27 @@
+name: Fathom CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-engine-and-chaos-tests:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.99.1
+      - name: Build & test Rust engine (crash SIGKILL, fs chaos, proptest invariants)
+        working-directory: engine
+        run: cargo test --release
+      - name: Verify 10k-100k bounded-memory scale benchmark SLO
+        working-directory: engine
+        run: ./target/release/fathom bench-scale --sizes 10000,100000 --queries 25
+
+  macos-swift-app-and-runtime:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Swift CoreML ANE runtime & SwiftUI FathomApp
+        working-directory: mac
+        run: swift build -c release

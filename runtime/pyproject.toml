@@ -1,0 +1,31 @@
+[project]
+name = "fathom-runtime"
+version = "0.1.0"
+description = "Apple Silicon inference runtimes (MLX, PyTorch bf16 oracle, llama.cpp Metal, Silero VAD) and third-party IR evaluation harness for Fathom."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-learn>=1.5",
+    "pillow>=10.4",
+    "huggingface-hub>=0.28",
+    "safetensors>=0.4.5",
+    "tokenizers>=0.21",
+    "torch>=2.5",
+    "torchvision>=0.20",
+    "torchaudio>=2.5",
+    "transformers>=4.55",
+    "sentence-transformers>=5.0",
+    "mlx>=0.24; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "mlx-vlm>=0.1.25; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "ranx>=0.3.20",
+    "datasets>=3.2",
+    "soundfile>=0.12",
+    "librosa>=0.10",
+    "silero-vad>=5.1",
+    "psutil>=6.1",
+    "tqdm>=4.66",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,18 @@
+# Build artifacts
+engine/target/
+mac/.build/
+build/
+
+# Python virtualenvs & caches
+runtime/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+evals/results/.*.npy
+
+# Local runtime indexes & temporary data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sock
+.DS_Store

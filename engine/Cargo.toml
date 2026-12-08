@@ -1,0 +1,49 @@
+[package]
+name = "fathom"
+version = "0.1.0"
+edition = "2024"
+description = "Deep Apple Silicon multimodal local retrieval engine with calibrated hybrid BM25F+MRL search, AST/VAD/shot segmentation, and crash-safe FSEvents indexing."
+license = "MIT"
+
+[lib]
+name = "fathom_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "fathom"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+blake3 = "1.8"
+bytemuck = { version = "1.22", features = ["derive"] }
+clap = { version = "4.5", features = ["derive"] }
+half = { version = "2.6", features = ["bytemuck", "serde"] }
+libc = "0.2"
+memmap2 = "0.9"
+notify = { version = "8.0", default-features = false, features = ["macos_fsevent"] }
+rayon = "1.10"
+rusqlite = { version = "0.35", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tantivy = "0.24"
+thiserror = "2.0"
+tree-sitter = "0.25"
+tree-sitter-c = "0.23"
+tree-sitter-go = "0.23"
+tree-sitter-javascript = "0.23"
+tree-sitter-python = "0.23"
+tree-sitter-rust = "0.23"
+tree-sitter-typescript = "0.23"
+unicode-normalization = "0.1"
+unicode-segmentation = "1.12"
+walkdir = "2.5"
+
+[dev-dependencies]
+proptest = "1.6"
+tempfile = "3.19"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

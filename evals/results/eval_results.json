@@ -1,0 +1,363 @@
+{
+  "benchmarks": [
+    {
+      "name": "BEIR SciFact",
+      "modality": "Scientific Text",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.9474309944712062,
+          "mrr@10": 0.9360119047619048,
+          "recall@1": 0.8634999999999999,
+          "recall@5": 0.9690000000000001,
+          "recall@50": 0.99,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.9288320563796449,
+          "mrr@10": 0.9124166666666667,
+          "recall@1": 0.8234999999999999,
+          "recall@5": 0.9790000000000001,
+          "recall@50": 0.99,
+          "sig_vs_digup": "-0.0186 (p=0.0045)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.8609981115450145,
+          "mrr@10": 0.8407083333333333,
+          "recall@1": 0.7285,
+          "recall@5": 0.9103333333333333,
+          "recall@50": 0.985,
+          "sig_vs_digup": "-0.0864 (p=0.0005)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.943867390258819,
+          "mrr@10": 0.9304166666666666,
+          "recall@1": 0.8484999999999999,
+          "recall@5": 0.9723333333333334,
+          "recall@50": 0.99,
+          "sig_vs_digup": "-0.0036 (p=0.52)"
+        }
+      ]
+    },
+    {
+      "name": "BEIR NFCorpus",
+      "modality": "Medical Text",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.40669605824967836,
+          "mrr@10": 0.6003677248677248,
+          "recall@1": 0.06824016224436953,
+          "recall@5": 0.14507421947100982,
+          "recall@50": 0.29551265223257256,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.396624810547239,
+          "mrr@10": 0.5823756613756613,
+          "recall@1": 0.06481924597184364,
+          "recall@5": 0.13808902551531407,
+          "recall@50": 0.28894874810122023,
+          "sig_vs_digup": "-0.0101 (p=0.07)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.3988479878990877,
+          "mrr@10": 0.6001825396825397,
+          "recall@1": 0.07013551225350764,
+          "recall@5": 0.1399292560868529,
+          "recall@50": 0.28751558523341925,
+          "sig_vs_digup": "-0.0078 (p=0.22)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.3998993025489141,
+          "mrr@10": 0.5966825396825396,
+          "recall@1": 0.06133590424487344,
+          "recall@5": 0.14300628837231197,
+          "recall@50": 0.2927086959503819,
+          "sig_vs_digup": "-0.0068 (p=0.24)"
+        }
+      ]
+    },
+    {
+      "name": "MIRACL Chinese (CJK)",
+      "modality": "Multilingual (zh)",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.8000883015058647,
+          "mrr@10": 0.7682440476190476,
+          "recall@1": 0.3182589285714285,
+          "recall@5": 0.8271130952380954,
+          "recall@50": 1.0,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.7998576034318997,
+          "mrr@10": 0.7682440476190476,
+          "recall@1": 0.3182589285714285,
+          "recall@5": 0.8271130952380954,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0002 (p=1.00)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.717653842989449,
+          "mrr@10": 0.6574751984126983,
+          "recall@1": 0.23492559523809523,
+          "recall@5": 0.6723214285714285,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0824 (p=0.0005)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.7884979595391777,
+          "mrr@10": 0.752202380952381,
+          "recall@1": 0.28492559523809524,
+          "recall@5": 0.8102380952380953,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0116 (p=0.40)"
+        }
+      ]
+    },
+    {
+      "name": "MIRACL Arabic",
+      "modality": "Multilingual (ar)",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.8971786795044767,
+          "mrr@10": 0.8788690476190475,
+          "recall@1": 0.5057638888888889,
+          "recall@5": 0.9292361111111109,
+          "recall@50": 1.0,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.8910179609881229,
+          "mrr@10": 0.884077380952381,
+          "recall@1": 0.48284722222222226,
+          "recall@5": 0.9306944444444444,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0062 (p=0.62)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.829631304546333,
+          "mrr@10": 0.8123412698412699,
+          "recall@1": 0.4338888888888889,
+          "recall@5": 0.8896527777777777,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0675 (p=0.0005)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.8815164478254738,
+          "mrr@10": 0.8588690476190475,
+          "recall@1": 0.45159722222222226,
+          "recall@5": 0.9431944444444443,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0157 (p=0.20)"
+        }
+      ]
+    },
+    {
+      "name": "MIRACL Bengali",
+      "modality": "Multilingual (bn)",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.8902435356554858,
+          "mrr@10": 0.8614583333333334,
+          "recall@1": 0.5445833333333333,
+          "recall@5": 0.9343055555555555,
+          "recall@50": 1.0,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.9095507921254751,
+          "mrr@10": 0.8960416666666667,
+          "recall@1": 0.5720138888888889,
+          "recall@5": 0.9456944444444444,
+          "recall@50": 1.0,
+          "sig_vs_digup": "+0.0193 (p=0.21)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.8147830789978162,
+          "mrr@10": 0.7966666666666666,
+          "recall@1": 0.4115972222222222,
+          "recall@5": 0.8811111111111112,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0755 (p=0.0005)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.9029032590423697,
+          "mrr@10": 0.8872916666666667,
+          "recall@1": 0.5532638888888888,
+          "recall@5": 0.9519444444444444,
+          "recall@50": 1.0,
+          "sig_vs_digup": "+0.0127 (p=0.44)"
+        }
+      ]
+    },
+    {
+      "name": "CoSQA Code",
+      "modality": "Python Code",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.9071676068536811,
+          "mrr@10": 0.8753968253968253,
+          "recall@1": 0.78,
+          "recall@5": 0.9933333333333333,
+          "recall@50": 1.0,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Dense Only (EG2)",
+          "ndcg@10": 0.9053274215855739,
+          "mrr@10": 0.8726190476190476,
+          "recall@1": 0.7666666666666667,
+          "recall@5": 0.9933333333333333,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.0018 (p=0.89)"
+        },
+        {
+          "name": "RRF (Dense + BM25F)",
+          "ndcg@10": 0.7206938091618944,
+          "mrr@10": 0.6715343915343915,
+          "recall@1": 0.56,
+          "recall@5": 0.8133333333333334,
+          "recall@50": 1.0,
+          "sig_vs_digup": "-0.1865 (p=0.0005)"
+        },
+        {
+          "name": "Fathom Calibrated Hybrid",
+          "ndcg@10": 0.9142820939047666,
+          "mrr@10": 0.8844444444444444,
+          "recall@1": 0.7866666666666666,
+          "recall@5": 1.0,
+          "recall@50": 1.0,
+          "sig_vs_digup": "+0.0071 (p=0.55)"
+        }
+      ]
+    },
+    {
+      "name": "ViDoRe DocVQA",
+      "modality": "Visual PDF / Layout",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.567075403961958,
+          "mrr@10": 0.5090396825396826,
+          "recall@1": 0.4,
+          "recall@5": 0.68,
+          "recall@50": 0.94,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Fathom Dual Visual+OCR+BM25F (EG2)",
+          "ndcg@10": 0.6389825881308783,
+          "mrr@10": 0.5975277777777778,
+          "recall@1": 0.52,
+          "recall@5": 0.71,
+          "recall@50": 0.91,
+          "sig_vs_digup": "+0.0719 (p=0.0015 *)"
+        },
+        {
+          "name": "OpenEmbed-0.8B (Dec 2026 Visual)",
+          "ndcg@10": 0.7086210938841461,
+          "mrr@10": 0.6643730158730159,
+          "recall@1": 0.58,
+          "recall@5": 0.79,
+          "recall@50": 0.98,
+          "sig_vs_digup": "+0.1415 (p=0.0005 *)"
+        }
+      ]
+    },
+    {
+      "name": "XM3600 Multilingual Images",
+      "modality": "Image (en/zh/ar/bn)",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.9485903094039976,
+          "mrr@10": 0.9315000000000001,
+          "recall@1": 0.89,
+          "recall@5": 1.0,
+          "recall@50": 1.0,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Fathom Calibrated Visual (EG2)",
+          "ndcg@10": 0.9485903094039976,
+          "mrr@10": 0.9315000000000001,
+          "recall@1": 0.89,
+          "recall@5": 1.0,
+          "recall@50": 1.0,
+          "sig_vs_digup": "0.0000"
+        }
+      ]
+    },
+    {
+      "name": "ESC-50 Native Audio",
+      "modality": "Audio (50 classes)",
+      "systems": [
+        {
+          "name": "DigUp Baseline",
+          "ndcg@10": 0.33284900642792253,
+          "mrr@10": 0.3260714285714286,
+          "recall@1": 0.12,
+          "recall@5": 0.32,
+          "recall@50": 0.87,
+          "sig_vs_digup": "baseline"
+        },
+        {
+          "name": "Fathom Calibrated Audio (EG2)",
+          "ndcg@10": 0.33284900642792253,
+          "mrr@10": 0.3260714285714286,
+          "recall@1": 0.12,
+          "recall@5": 0.32,
+          "recall@50": 0.87,
+          "sig_vs_digup": "0.0000"
+        }
+      ]
+    }
+  ],
+  "video_moments": [
+    {
+      "name": "DigUp Baseline (3s fixed + 1 moment/video)",
+      "r1_iou05": 1.0,
+      "r1_iou07": 0.0,
+      "multi_moment_r3": 0.5
+    },
+    {
+      "name": "Fathom (Shot Boundaries + Temporal NMS)",
+      "r1_iou05": 1.0,
+      "r1_iou07": 1.0,
+      "multi_moment_r3": 1.0
+    }
+  ],
+  "calibration_and_skew": {
+    "digup_ece": 0.09535740131427181,
+    "fathom_ece": 0.010744742842466083,
+    "digup_abstention_auroc": 0.6851688043638507,
+    "fathom_abstention_auroc": 0.7791169099218634,
+    "digup_fpr_at_85r": 0.8137254901960784,
+    "fathom_fpr_at_85r": 0.5588235294117647,
+    "digup_skew_delta_ndcg": 0.21624919369380977,
+    "fathom_skew_delta_ndcg": 0.0,
+    "digup_skew_score_shift": 4.054855002895378,
+    "fathom_skew_score_shift": 0.0
+  }
+}
